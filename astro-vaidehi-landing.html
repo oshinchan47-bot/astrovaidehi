@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Vaidehi — Vedic Kundali Readings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=Spectral+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12172B;
+    --ink-soft:#1B2140;
+    --gold:#D9A441;
+    --gold-soft:#E9C77B;
+    --rust:#B85C38;
+    --ivory:#F2EDE4;
+    --ivory-dim:#C9C4B8;
+    --line:rgba(217,164,65,0.25);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Spectral SC', serif;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    padding:28px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--gold);}
+  .nav-cta{
+    border:1px solid var(--line);
+    padding:9px 18px;
+    border-radius:2px;
+    font-size:0.85rem;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .nav-cta:hover{border-color:var(--gold); background:rgba(217,164,65,0.08);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 96px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.4vw, 3.6rem);
+    line-height:1.12;
+    color:var(--ivory);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-soft);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:1.08rem;
+    color:var(--ivory-dim);
+    max-width:46ch;
+  }
+  .hero-ctas{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:2px;
+    font-size:0.92rem;
+    font-weight:500;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--ink);
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(217,164,65,0.25);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ivory);
+  }
+  .btn-ghost:hover{border-color:var(--gold);}
+
+  .served{
+    margin-top:34px;
+    font-size:0.8rem;
+    color:var(--ivory-dim);
+    letter-spacing:0.03em;
+  }
+  .served b{color:var(--gold-soft); font-weight:600;}
+
+  /* ---------- CHART MOTIF ---------- */
+  .chart-wrap{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .chart-wrap svg{width:100%; height:100%;}
+  .chart-caption{
+    text-align:center;
+    margin-top:16px;
+    font-family:'Spectral SC', serif;
+    font-size:0.66rem;
+    letter-spacing:0.14em;
+    color:var(--ivory-dim);
+    text-transform:uppercase;
+  }
+
+  /* ---------- NAVAGRAHA DIVIDER ---------- */
+  .navagraha{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:26px;
+    padding:0;
+    font-size:1.15rem;
+    color:var(--gold);
+    opacity:0.55;
+  }
+  .navagraha span{display:inline-block;}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:64px 0;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.6fr 1.4fr;
+    gap:48px;
+  }
+  .about h2{
+    font-size:1.7rem;
+    color:var(--ivory);
+  }
+  .about p{
+    color:var(--ivory-dim);
+    max-width:60ch;
+    margin-top:16px;
+  }
+  .about p + p{margin-top:14px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    padding:64px 0 96px;
+  }
+  .services > .wrap > .eyebrow{display:block; text-align:center; margin-bottom:10px;}
+  .services h2{
+    text-align:center;
+    font-size:1.9rem;
+    margin-bottom:52px;
+  }
+  .service-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .service-card{
+    border:1px solid var(--line);
+    padding:38px 32px;
+    position:relative;
+    background:linear-gradient(180deg, rgba(217,164,65,0.04), transparent 60%);
+  }
+  .service-card .house-mark{
+    position:absolute;
+    top:24px;
+    right:28px;
+    width:34px;
+    height:34px;
+    opacity:0.5;
+  }
+  .service-card h3{
+    font-size:1.25rem;
+    color:var(--gold-soft);
+    margin-bottom:6px;
+  }
+  .service-card .chart-tag{
+    font-family:'Spectral SC', serif;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ivory-dim);
+  }
+  .service-card p.desc{
+    margin-top:16px;
+    color:var(--ivory-dim);
+    font-size:0.95rem;
+  }
+  .service-price{
+    margin-top:26px;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .service-price .inr{
+    font-family:'Fraunces', serif;
+    font-size:1.9rem;
+    color:var(--ivory);
+  }
+  .service-price .usd{
+    color:var(--ivory-dim);
+    font-size:0.85rem;
+  }
+  .service-card .btn{
+    margin-top:24px;
+    width:100%;
+    justify-content:center;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{
+    padding:64px 0;
+  }
+  .how h2{
+    font-size:1.7rem;
+    margin-bottom:44px;
+  }
+  .how-steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px;
+  }
+  .how-step .num{
+    font-family:'Spectral SC', serif;
+    color:var(--gold);
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+  }
+  .how-step h3{
+    font-size:1.1rem;
+    margin-top:10px;
+    color:var(--ivory);
+  }
+  .how-step p{
+    margin-top:8px;
+    color:var(--ivory-dim);
+    font-size:0.92rem;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    padding:80px 0 96px;
+    text-align:center;
+  }
+  .final-cta h2{
+    font-size:2.1rem;
+    max-width:20ch;
+    margin:0 auto;
+  }
+  .final-cta .hero-ctas{justify-content:center;}
+
+  footer{
+    padding:32px 0 48px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    color:var(--ivory-dim);
+    font-size:0.8rem;
+  }
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr; gap:56px;}
+    .about-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .how-steps{grid-template-columns:1fr; gap:36px;}
+    .chart-wrap{max-width:280px;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="brand">Astro <span>Vaidehi</span></div>
+    <a class="nav-cta" href="#booking">Book a reading</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Vedic Jyotish · Chart-Based Readings</div>
+      <h1>Your chart, read <em>properly</em> — not generated by an app.</h1>
+      <p class="lede">Personal Vedic astrology consultations grounded in classical Jyotish — birth chart and compatibility readings, for clients across India and abroad.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#services">See readings &amp; pricing</a>
+        <a class="btn btn-ghost" href="#booking">Chat on WhatsApp</a>
+      </div>
+      <div class="served">Consultations held for clients across <b>India</b>, and <b>US · UK · UAE · Canada · Australia</b> — scheduled in your local time.</div>
+    </div>
+
+    <div>
+      <div class="chart-wrap" aria-hidden="true">
+        <svg viewBox="0 0 440 440" fill="none">
+          <!-- outer + inner rings -->
+          <circle cx="220" cy="220" r="195" stroke="var(--gold)" stroke-opacity="0.22" stroke-width="1"/>
+          <circle cx="220" cy="220" r="140" stroke="var(--gold)" stroke-opacity="0.16" stroke-width="0.8"/>
+          <circle cx="220" cy="220" r="60" stroke="var(--gold)" stroke-opacity="0.16" stroke-width="0.8"/>
+
+          <!-- 12 zodiac spokes -->
+          <g stroke="var(--gold)" stroke-opacity="0.14" stroke-width="0.7">
+            <line x1="220" y1="160" x2="220" y2="25"/>
+            <line x1="250" y1="168" x2="317.5" y2="51.1"/>
+            <line x1="272" y1="190" x2="388.9" y2="122.5"/>
+            <line x1="280" y1="220" x2="415" y2="220"/>
+            <line x1="272" y1="250" x2="388.9" y2="317.5"/>
+            <line x1="250" y1="272" x2="317.5" y2="388.9"/>
+            <line x1="220" y1="280" x2="220" y2="415"/>
+            <line x1="190" y1="272" x2="122.5" y2="388.9"/>
+            <line x1="168" y1="250" x2="51.1" y2="317.5"/>
+            <line x1="160" y1="220" x2="25" y2="220"/>
+            <line x1="168" y1="190" x2="51.1" y2="122.5"/>
+            <line x1="190" y1="168" x2="122.5" y2="51.1"/>
+          </g>
+
+          <!-- unoccupied signs, faint markers -->
+          <g fill="var(--gold)" fill-opacity="0.28">
+            <circle cx="308" cy="68" r="2.5"/>
+            <circle cx="372" cy="133" r="2.5"/>
+            <circle cx="133" cy="372" r="2.5"/>
+            <circle cx="68" cy="308" r="2.5"/>
+            <circle cx="45" cy="220" r="2.5"/>
+            <circle cx="68" cy="133" r="2.5"/>
+            <circle cx="133" cy="68" r="2.5"/>
+          </g>
+
+          <!-- planetary placements at Krishna's Janma Kundali (Vrishabha Lagna) -->
+          <g font-family="sans-serif" font-size="19" fill="var(--gold-soft)" text-anchor="middle">
+            <!-- Taurus / Lagna: Moon + Ketu -->
+            <circle cx="220" cy="45" r="16" fill="var(--ink-soft)" stroke="var(--gold)" stroke-width="1"/>
+            <text x="220" y="51">☽</text>
+            <circle cx="220" cy="80" r="14" fill="var(--ink-soft)" stroke="var(--gold)" stroke-opacity="0.7" stroke-width="1"/>
+            <text x="220" y="85" font-size="15">☋</text>
+
+            <!-- Leo: Sun -->
+            <circle cx="395" cy="220" r="16" fill="var(--ink-soft)" stroke="var(--gold)" stroke-width="1"/>
+            <text x="395" y="226">☉</text>
+
+            <!-- Virgo: Mercury + Jupiter -->
+            <circle cx="372" cy="308" r="16" fill="var(--ink-soft)" stroke="var(--gold)" stroke-width="1"/>
+            <text x="372" y="314">☿</text>
+            <circle cx="340" cy="290" r="14" fill="var(--ink-soft)" stroke="var(--gold)" stroke-opacity="0.7" stroke-width="1"/>
+            <text x="340" y="295" font-size="15">♃</text>
+
+            <!-- Libra: Venus + Saturn -->
+            <circle cx="308" cy="372" r="16" fill="var(--ink-soft)" stroke="var(--gold)" stroke-width="1"/>
+            <text x="308" y="378">♀</text>
+            <circle cx="290" cy="341" r="14" fill="var(--ink-soft)" stroke="var(--gold)" stroke-opacity="0.7" stroke-width="1"/>
+            <text x="290" y="346" font-size="15">♄</text>
+
+            <!-- Scorpio: Rahu -->
+            <circle cx="220" cy="395" r="16" fill="var(--ink-soft)" stroke="var(--gold)" stroke-width="1"/>
+            <text x="220" y="401">☊</text>
+          </g>
+
+          <!-- center point -->
+          <circle cx="220" cy="220" r="6" fill="var(--gold-soft)"/>
+          <circle cx="220" cy="220" r="12" stroke="var(--gold)" stroke-opacity="0.5" stroke-width="1"/>
+
+          <!-- crescent accent -->
+          <g transform="translate(300,60)">
+            <path d="M18 0a18 18 0 1 0 0 36 14.4 14.4 0 1 1 0-36z" fill="var(--gold-soft)" fill-opacity="0.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chart-caption">Janma Kundali · Sri Krishna — Vrishabha Lagna, Rohini Nakshatra</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="navagraha" aria-hidden="true"><span>☉</span><span>☽</span><span>♂</span><span>☿</span><span>♃</span><span>♀</span><span>♄</span><span>☊</span><span>☋</span></div></div>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="eyebrow">The Approach</div>
+    <div>
+      <h2>Classical Jyotish, applied with precision.</h2>
+      <p>Every reading works directly from your birth chart — placements and yogas interpreted through classical Vedic frameworks, not templated horoscope outputs.</p>
+      <p>You'll receive a personal, spoken reading with room for your specific questions — not a generic printout.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="navagraha" aria-hidden="true"><span>☉</span><span>☽</span><span>♂</span><span>☿</span><span>♃</span><span>♀</span><span>♄</span><span>☊</span><span>☋</span></div></div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Readings</div>
+    <h2>Choose your reading</h2>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <svg class="house-mark" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="var(--gold)" stroke-width="1"/><line x1="1" y1="1" x2="39" y2="39" stroke="var(--gold)" stroke-width="0.7"/><line x1="39" y1="1" x2="1" y2="39" stroke="var(--gold)" stroke-width="0.7"/></svg>
+        <div class="chart-tag">D1 — Rashi Chart</div>
+        <h3>Birth Chart Reading</h3>
+        <p class="desc">A full reading of your D1 chart — ascendant, planetary placements, and the key strengths and challenges reflected in your chart.</p>
+        <div class="service-price">
+          <span class="inr">₹1,000</span>
+          <span class="usd">≈ $10.45 · 45 min</span>
+        </div>
+        <a class="btn btn-primary" href="#booking">Book this reading</a>
+      </div>
+
+      <div class="service-card">
+        <svg class="house-mark" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="var(--gold)" stroke-width="1"/><line x1="1" y1="1" x2="39" y2="39" stroke="var(--gold)" stroke-width="0.7"/><line x1="39" y1="1" x2="1" y2="39" stroke="var(--gold)" stroke-width="0.7"/></svg>
+        <div class="chart-tag">D1 &amp; D9 — Rashi + Navamsha</div>
+        <h3>Know Your Partner</h3>
+        <p class="desc">A combined D1 and D9 reading for relationship and compatibility insight — how the marriage house, Venus, and Navamsha placements shape a match or a partnership.</p>
+        <div class="service-price">
+          <span class="inr">₹1,500</span>
+          <span class="usd">≈ $15.55 · 60 min</span>
+        </div>
+        <a class="btn btn-primary" href="#booking">Book this reading</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="navagraha" aria-hidden="true"><span>☉</span><span>☽</span><span>♂</span><span>☿</span><span>♃</span><span>♀</span><span>♄</span><span>☊</span><span>☋</span></div></div>
+
+<section class="how">
+  <div class="wrap">
+    <div class="eyebrow">Process</div>
+    <h2>How a reading works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="num">01</div>
+        <h3>Send your birth details</h3>
+        <p>Date, time, and place of birth — shared over WhatsApp or through the booking form.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">02</div>
+        <h3>Pick a time</h3>
+        <p>Choose a slot that works in your own time zone — India or abroad.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">03</div>
+        <h3>Have your reading</h3>
+        <p>A live conversation over call or video, with space for your specific questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="navagraha" aria-hidden="true"><span>☉</span><span>☽</span><span>♂</span><span>☿</span><span>♃</span><span>♀</span><span>♄</span><span>☊</span><span>☋</span></div></div>
+
+<section class="final-cta" id="booking">
+  <div class="wrap">
+    <div class="eyebrow">Book a Reading</div>
+    <h2>Ready to see what your chart holds?</h2>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://wa.me/917489193380?text=Hi%2C%20I%27d%20like%20to%20book%20a%20reading%20with%20Astro%20Vaidehi" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <!-- Replace # with your Calendly link once set up -->
+      <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">Book via Calendar</a>
+    </div>
+    <div class="served" style="margin-top:28px;">
+      WhatsApp: <b>+91 74891 93380</b> &nbsp;·&nbsp; Email: <b>oshinchan47@gmail.com</b>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="navagraha" aria-hidden="true"><span>☉</span><span>☽</span><span>♂</span><span>☿</span><span>♃</span><span>♀</span><span>♄</span><span>☊</span><span>☋</span></div></div>
+
+<footer>
+  Astro Vaidehi — Vedic Jyotish Consultations · India &amp; Worldwide
+</footer>
+
+</body>
+</html>
